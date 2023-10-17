@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "1037138492580",
+    "project_id": "budget-tracker-e80e3",
+    "storage_bucket": "budget-tracker-e80e3.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1037138492580:android:22f45981d8baefdc367a31",
+        "android_client_info": {
+          "package_name": "com.example.budgettracker"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1037138492580-ljec8lshuep87k247d4qn5333d1no4ue.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCq3SY-eth22HndXCy3EOeJ_gj5186CkaY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1037138492580-ljec8lshuep87k247d4qn5333d1no4ue.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
