@@ -1,36 +1,26 @@
 {
   "project_info": {
-    "project_number": "1037138492580",
-    "project_id": "budget-tracker-e80e3",
-    "storage_bucket": "budget-tracker-e80e3.appspot.com"
+    "project_number": "801601331609",
+    "project_id": "btack-c2def",
+    "storage_bucket": "btack-c2def.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1037138492580:android:22f45981d8baefdc367a31",
+        "mobilesdk_app_id": "1:801601331609:android:7e6d618f3af4636f6e3308",
         "android_client_info": {
           "package_name": "com.example.budgettracker"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "1037138492580-ljec8lshuep87k247d4qn5333d1no4ue.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCq3SY-eth22HndXCy3EOeJ_gj5186CkaY"
+          "current_key": "AIzaSyDti6385meHCmrQqZ9k21lUmwUDRwjAeHE"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "1037138492580-ljec8lshuep87k247d4qn5333d1no4ue.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

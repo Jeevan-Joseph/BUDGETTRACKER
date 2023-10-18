@@ -1,3 +1,4 @@
+import 'package:budgettracker/auth1/login.dart';
 import 'package:budgettracker/dashboard.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -23,9 +24,7 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
         title: 'Flutter Demo',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          primarySwatch: Colors.blue,
-        ),
-        home: AuthGate());
+        theme: ThemeData(primarySwatch: Colors.blue, useMaterial3: true),
+        home: LoginView());
   }
 }
