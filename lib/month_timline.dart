@@ -43,7 +43,7 @@ class _TimelineWithListViewState extends State<TimelineWithListView> {
           (selectedMonthIndex * 100.0) - 170; // Adjusted for centering.
       scrollController.animateTo(
         scrollOffset,
-        duration: Duration(milliseconds: 500),
+        duration: const Duration(milliseconds: 500),
         curve: Curves.ease,
       );
     }
@@ -71,18 +71,21 @@ class _TimelineWithListViewState extends State<TimelineWithListView> {
                 },
                 child: Container(
                   width: 80,
-                  margin: EdgeInsets.all(8),
+                  margin: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     color: currentMonth == months[index]
-                        ? Colors.blue // Change color when selected
-                        : Colors.grey,
-                    borderRadius: BorderRadius.circular(8),
+                        ? const Color.fromARGB(255, 35, 19,
+                            68) //ckground color// Change color when selected
+                        : Colors.white,
+                    borderRadius: BorderRadius.circular(20),
                   ),
                   child: Center(
                     child: Text(
                       months[index],
                       style: TextStyle(
-                        color: Colors.white,
+                        color: currentMonth == months[index]
+                            ? Colors.white
+                            : Colors.black,
                       ),
                     ),
                   ),

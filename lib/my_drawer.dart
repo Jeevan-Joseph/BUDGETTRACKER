@@ -15,9 +15,9 @@ class MyDrawer extends StatelessWidget {
       child: ListView(
         padding: EdgeInsets.zero,
         children: <Widget>[
-          DrawerHeader(
+          const DrawerHeader(
             decoration: BoxDecoration(
-              color: Colors.blue,
+              color: Color.fromARGB(255, 75, 55, 116),
             ),
             child: Text(
               'My App',
@@ -28,29 +28,29 @@ class MyDrawer extends StatelessWidget {
             ),
           ),
           ListTile(
-            leading: Icon(Icons.home),
-            title: Text('Home'),
+            leading: const Icon(Icons.home),
+            title: const Text('Home'),
             onTap: () {
-              Get.to(Dashboard());
+              Get.to(const Dashboard());
             },
           ),
           ListTile(
-            leading: Icon(Icons.home),
-            title: Text('Transaction'),
+            leading: const Icon(Icons.home),
+            title: const Text('Transaction'),
             onTap: () {
               Get.to(TransactionScreen());
             },
           ),
           ListTile(
-            leading: Icon(Icons.settings),
-            title: Text('Category'),
+            leading: const Icon(Icons.settings),
+            title: const Text('Category'),
             onTap: () {
-              Get.to(Category());
+              Get.to(const Category());
             },
           ),
           ListTile(
-            leading: Icon(Icons.help),
-            title: Text('LogOut'),
+            leading: const Icon(Icons.help),
+            title: const Text('LogOut'),
             onTap: () {
               AuthService.logOut();
             },

@@ -16,7 +16,7 @@ class AddTransactionPage extends StatefulWidget {
 class _AddTransactionPageState extends State<AddTransactionPage> {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  var uuid = Uuid();
+  var uuid = const Uuid();
 
   var type = "";
 
@@ -92,65 +92,67 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          TextFormField(
-            controller: titleEditController,
-            decoration: InputDecoration(
-              labelText: 'Title',
+      padding: const EdgeInsets.all(5),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextFormField(
+              controller: titleEditController,
+              decoration: const InputDecoration(
+                labelText: 'Title',
+              ),
             ),
-          ),
-          TextFormField(
-            keyboardType: TextInputType.number,
-            controller: amountEditController,
-            decoration: InputDecoration(
-              labelText: 'Amount',
+            TextFormField(
+              keyboardType: TextInputType.number,
+              controller: amountEditController,
+              decoration: const InputDecoration(
+                labelText: 'Amount',
+              ),
             ),
-          ),
-          Container(
-            width: 150,
-            child: CategoryDropdown(
-              cattype: category,
-              onChanged: (String? value) {
+            SizedBox(
+              width: 150,
+              child: CategoryDropdown(
+                cattype: category,
+                onChanged: (String? value) {
+                  if (value != null) {
+                    setState(() {
+                      category = value;
+                    });
+                  }
+                },
+              ),
+            ),
+            DropdownButtonFormField(
+              value: 'credit',
+              items: const [
+                DropdownMenuItem(value: 'credit', child: Text('Credit')),
+                DropdownMenuItem(value: 'debit', child: Text('Debit')),
+              ],
+              onChanged: (value) {
                 if (value != null) {
                   setState(() {
-                    category = value;
+                    type = value;
                   });
                 }
               },
+              decoration: const InputDecoration(
+                labelText: 'Type',
+              ),
             ),
-          ),
-          DropdownButtonFormField(
-            value: 'credit',
-            items: [
-              DropdownMenuItem(value: 'credit', child: Text('Credit')),
-              DropdownMenuItem(value: 'debit', child: Text('Debit')),
-            ],
-            onChanged: (value) {
-              if (value != null) {
-                setState(() {
-                  type = value;
-                });
-              }
-            },
-            decoration: InputDecoration(
-              labelText: 'Type',
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: () {
+                if (isLoader == false) {
+                  addTransaction();
+                }
+              },
+              child: isLoader
+                  ? const CircularProgressIndicator()
+                  : const Text('Add Transaction'),
             ),
-          ),
-          SizedBox(height: 16),
-          ElevatedButton(
-            onPressed: () {
-              if (isLoader == false) {
-                addTransaction();
-              }
-            },
-            child: isLoader
-                ? CircularProgressIndicator()
-                : Text('Add Transaction'),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

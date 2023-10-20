@@ -33,27 +33,45 @@ class _TransactionScreenState extends State<TransactionScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(),
+        // backgroundColor: Color.fromARGB(255, 35, 19, 68),
+        appBar: AppBar(
+          title: const Text("Rechent "),
+          actions: [
+            SizedBox(
+              width: 170,
+              child: CategoryDropdown(
+                cattype: category,
+                onChanged: (String? value) {
+                  if (value != null) {
+                    setState(() {
+                      category = value;
+                    });
+                  }
+                },
+              ),
+            ),
+          ],
+        ),
         body: Column(
           children: [
-            Row(
-              children: [
-                Text("Rechent "),
-                Container(
-                  width: 150,
-                  child: CategoryDropdown(
-                    cattype: category,
-                    onChanged: (String? value) {
-                      if (value != null) {
-                        setState(() {
-                          category = value;
-                        });
-                      }
-                    },
-                  ),
-                ),
-              ],
-            ),
+            // Row(
+            //   children: [
+            //     // const Text("Rechent "),
+            //     SizedBox(
+            //       width: 150,
+            //       child: CategoryDropdown(
+            //         cattype: category,
+            //         onChanged: (String? value) {
+            //           if (value != null) {
+            //             setState(() {
+            //               category = value;
+            //             });
+            //           }
+            //         },
+            //       ),
+            //     ),
+            //   ],
+            // ),
             TimelineWithListView(
               onChanged: (String? value) {
                 if (value != null) {
@@ -68,7 +86,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
               length: 2, // Number of tabs (Credit and Debit)
               child: Column(
                 children: [
-                  TabBar(
+                  const TabBar(
                     tabs: [
                       Tab(text: 'Credit'),
                       Tab(text: 'Debit'),

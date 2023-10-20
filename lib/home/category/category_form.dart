@@ -35,8 +35,9 @@ class _CategoryFormState extends State<CategoryForm> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: const Text('Add Category'),
-      content: Container(
-        height: 250,
+      content: FractionallySizedBox(
+        heightFactor: .4,
+        // height: 250,
         child: Form(
           child: Column(
             children: [
@@ -44,9 +45,10 @@ class _CategoryFormState extends State<CategoryForm> {
                 controller: _categoryNameController,
                 decoration: const InputDecoration(labelText: 'Category Name'),
               ),
-              const SizedBox(
-                height: 20,
-              ),
+              // const SizedBox(
+              //   height: 20,
+              // ),
+              Spacer(),
               ElevatedButton(
                 onPressed: () {
                   _addCategoryToFirestore();

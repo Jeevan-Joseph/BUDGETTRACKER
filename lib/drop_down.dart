@@ -20,7 +20,8 @@ class FutureCategoryDropdown extends StatelessWidget {
   final String cattype;
   final ValueChanged<String?> onChanged;
 
-  FutureCategoryDropdown({required this.cattype, required this.onChanged});
+  const FutureCategoryDropdown(
+      {super.key, required this.cattype, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +29,7 @@ class FutureCategoryDropdown extends StatelessWidget {
       future: fetchCategories(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return CircularProgressIndicator();
+          return SizedBox();
         } else if (snapshot.hasError) {
           return Text('Error: ${snapshot.error}');
         } else {
@@ -38,11 +39,11 @@ class FutureCategoryDropdown extends StatelessWidget {
             items: categoryList
                 .map((category) => DropdownMenuItem<String?>(
                       value: category,
-                      child: Text(category),
+                      child: Expanded(child: Text(category)),
                     ))
                 .toList(),
             onChanged: onChanged,
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               labelText: 'Type',
             ),
           );
