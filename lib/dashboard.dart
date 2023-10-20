@@ -94,6 +94,17 @@ class DashboardPage extends StatelessWidget {
       ),
     );
   }
+
+  Future<void> _dialogBuilder(BuildContext context) {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+            title: const Text('Add Category'),
+            content: Container(height: 250, child: AddTransactionPage()));
+      },
+    );
+  }
 }
 
 class TransactionList extends StatelessWidget {

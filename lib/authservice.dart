@@ -1,7 +1,12 @@
 import 'package:budgettracker/dashboard.dart';
+import 'package:budgettracker/dashboard_new.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+
+import 'auth1/login.dart';
 
 // import '../prensentation/widgets/body_view.dart';
 
@@ -26,7 +31,7 @@ class AuthService {
       );
       addUser(data);
       Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: ((context) => DashboardPage())));
+          MaterialPageRoute(builder: ((context) => Dashboard())));
     } catch (e) {
       showDialog(
           context: context,
@@ -45,8 +50,8 @@ class AuthService {
         email: data['email'],
         password: data['password'],
       );
-      // Navigator.of(context).pushReplacement(
-      //     MaterialPageRoute(builder: ((context) => BodyView())));
+      Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: ((context) => Dashboard())));
     } catch (e) {
       showDialog(
           context: context,
@@ -56,6 +61,16 @@ class AuthService {
               content: Text(e.toString()),
             );
           });
+    }
+  }
+
+  static logOut() async {
+    try {
+      await FirebaseAuth.instance.signOut();
+      Get.to(LoginView());
+    } catch (e) {
+      Get.snackbar("Error", "Getting Some $e");
+      print("error $e");
     }
   }
 }

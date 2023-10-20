@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'Auth/auth_controller.dart';
+import 'authservice.dart';
+import 'home/category/category.dart';
 
 class MyDrawer extends StatelessWidget {
   @override
@@ -49,6 +51,13 @@ class MyDrawer extends StatelessWidget {
           ),
           ListTile(
             leading: Icon(Icons.settings),
+            title: Text('Category'),
+            onTap: () {
+              Get.to(Category());
+            },
+          ),
+          ListTile(
+            leading: Icon(Icons.settings),
             title: Text('Add Queued'),
             onTap: () {
               Get.to(AddQueued());
@@ -58,9 +67,7 @@ class MyDrawer extends StatelessWidget {
             leading: Icon(Icons.help),
             title: Text('LogOut'),
             onTap: () {
-              final controller = Get.put(AuthController());
-
-              controller.logOut();
+              AuthService.logOut();
             },
           ),
         ],
