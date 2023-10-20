@@ -1,7 +1,6 @@
-import 'package:budgettracker/add_queued.dart';
 import 'package:budgettracker/dashboard.dart';
-import 'package:budgettracker/queued_screen.dart';
-import 'package:budgettracker/transacation_screen.dart';
+
+import 'package:budgettracker/transaction/transacation_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -32,7 +31,7 @@ class MyDrawer extends StatelessWidget {
             leading: Icon(Icons.home),
             title: Text('Home'),
             onTap: () {
-              Get.to(DashboardPage());
+              Get.to(Dashboard());
             },
           ),
           ListTile(
@@ -44,23 +43,9 @@ class MyDrawer extends StatelessWidget {
           ),
           ListTile(
             leading: Icon(Icons.settings),
-            title: Text('Queued'),
-            onTap: () {
-              Get.to(QueuedScreen());
-            },
-          ),
-          ListTile(
-            leading: Icon(Icons.settings),
             title: Text('Category'),
             onTap: () {
               Get.to(Category());
-            },
-          ),
-          ListTile(
-            leading: Icon(Icons.settings),
-            title: Text('Add Queued'),
-            onTap: () {
-              Get.to(AddQueued());
             },
           ),
           ListTile(

@@ -1,6 +1,5 @@
 import 'package:budgettracker/auth1/login.dart';
 import 'package:budgettracker/dashboard.dart';
-import 'package:budgettracker/dashboard_new.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 

@@ -1,3 +1,4 @@
+import 'package:budgettracker/drop_down.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -5,10 +6,9 @@ import 'package:get/get.dart';
 import 'package:uuid/uuid.dart';
 import 'package:intl/intl.dart';
 
-import 'transacetion_controller.dart';
+import '../transacetion_controller.dart';
 
 class AddTransactionPage extends StatefulWidget {
-
   @override
   State<AddTransactionPage> createState() => _AddTransactionPageState();
 }
@@ -20,7 +20,7 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
 
   var type = "";
 
-  var cagteroy = "";
+  var category = "Other";
 
   var amountEditController = TextEditingController();
 
@@ -36,7 +36,7 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
     var amount = int.parse(amountEditController.text);
     DateTime date = DateTime.now();
     var transectionId = uuid.v4();
-    String monthYear = DateFormat('MMMM yyyy').format(date);
+    String monthYear = DateFormat('MMM y').format(date);
     // Fetch the user document
     final userDoc = await _firestore.collection('users').doc(user!.uid).get();
 
@@ -73,6 +73,7 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
       "totalCredit": totalCredit,
       "totalDebit": totalDebit,
       "monthYear": monthYear,
+      "category": category,
     };
 
     await _firestore
@@ -106,6 +107,19 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
             controller: amountEditController,
             decoration: InputDecoration(
               labelText: 'Amount',
+            ),
+          ),
+          Container(
+            width: 150,
+            child: CategoryDropdown(
+              cattype: category,
+              onChanged: (String? value) {
+                if (value != null) {
+                  setState(() {
+                    category = value;
+                  });
+                }
+              },
             ),
           ),
           DropdownButtonFormField(

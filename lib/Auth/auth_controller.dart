@@ -38,7 +38,7 @@ class AuthController extends GetxController {
     };
     try {
       await _firestore.collection('users').doc(user.uid).set(bodyData);
-      Get.to(DashboardPage());
+      Get.to(Dashboard());
 
       Get.snackbar("Success", "Your account has been created");
       isLoader(false);
@@ -56,7 +56,7 @@ class AuthController extends GetxController {
           email: email.value, password: password.value);
       Get.snackbar("Success", "Login");
       isLoader(false);
-      Get.to(DashboardPage());
+      Get.to(Dashboard());
     } catch (e) {
       Get.snackbar("Error", "Getting Some $e");
       print("error $e");

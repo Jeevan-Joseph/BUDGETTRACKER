@@ -1,127 +1,139 @@
 import 'package:budgettracker/auth1/signu_up.dart';
+import 'package:budgettracker/auth1/validator.dart';
+import 'package:budgettracker/authservice.dart';
 import 'package:flutter/material.dart';
+
 // ignore_for_file: prefer_const_constructors
 
-class LoginView extends StatelessWidget {
+class LoginView extends StatefulWidget {
   LoginView({super.key});
 
+  @override
+  State<LoginView> createState() => _LoginViewState();
+}
+
+class _LoginViewState extends State<LoginView> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  var appValidator = AppValidator();
+  var authService = AuthService();
+
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  var isLoader = false;
 
   Future<void> _submitForm() async {
     if (_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(_formKey.currentContext!).showSnackBar(
-        const SnackBar(content: Text('Form submitted successfully')),
-      );
+      setState(() {
+        isLoader = true;
+      });
+      if (_formKey.currentState!.validate()) {
+        var data = {
+          "email": _emailController.text,
+          "password": _passwordController.text,
+        };
+        await authService.loginUser(data, context);
+        setState(() {
+          isLoader = false;
+        });
+      }
     }
-  }
-
-  String? _validateEmail(value) {
-    if (value!.isEmpty) {
-      return 'Please enter an email';
-    }
-    RegExp emailRegExp = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
-    if (!emailRegExp.hasMatch(value)) {
-      return 'Please enter a valid email';
-    }
-    return null;
-  }
-
-  String? _validatePassword(value) {
-    if (value!.isEmpty) {
-      return 'Please enter a password';
-    }
-
-    return null;
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: Color(0xFF252634),
-        body: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Form(
-              key: _formKey,
-              child: Column(
-                children: [
-                  SizedBox(
-                    height: 80.0,
-                  ),
-                  SizedBox(
-                    child: Text(
-                      "Welcome Back!",
-                      textAlign: TextAlign.center,
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Form(
+                key: _formKey,
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: 80.0,
+                    ),
+                    SizedBox(
+                      child: Text(
+                        "Welcome Back!",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    SizedBox(
+                      height: 10.0,
+                    ),
+                    Text(
+                      "Login to continue",
                       style: TextStyle(
+                        fontSize: 18,
+                        color: Colors.white,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 50.0,
+                    ),
+                    TextFormField(
+                        controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        style: TextStyle(
                           color: Colors.white,
-                          fontSize: 28,
-                          fontWeight: FontWeight.bold),
+                        ),
+                        autovalidateMode: AutovalidateMode.onUserInteraction,
+                        decoration: _buildInputDecoration("Email", Icons.email),
+                        validator: appValidator.validateEmail),
+                    SizedBox(
+                      height: 16.0,
                     ),
-                  ),
-                  SizedBox(
-                    height: 10.0,
-                  ),
-                  Text(
-                    "Login to continue",
-                    style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.white,
+                    SizedBox(
+                      height: 16.0,
                     ),
-                  ),
-                  SizedBox(
-                    height: 50.0,
-                  ),
-                  TextFormField(
-                      keyboardType: TextInputType.emailAddress,
+                    TextFormField(
+                      controller: _passwordController,
                       style: TextStyle(
                         color: Colors.white,
                       ),
+                      keyboardType: TextInputType.phone,
                       autovalidateMode: AutovalidateMode.onUserInteraction,
-                      decoration: _buildInputDecoration("Email", Icons.email),
-                      validator: _validateEmail),
-                  SizedBox(
-                    height: 16.0,
-                  ),
-                  SizedBox(
-                    height: 16.0,
-                  ),
-                  TextFormField(
-                    style: TextStyle(
-                      color: Colors.white,
+                      decoration: _buildInputDecoration("Password", Icons.lock),
+                      validator: appValidator.validatePassword,
                     ),
-                    keyboardType: TextInputType.phone,
-                    autovalidateMode: AutovalidateMode.onUserInteraction,
-                    decoration: _buildInputDecoration("Password", Icons.lock),
-                    validator: _validatePassword,
-                  ),
-                  SizedBox(
-                    height: 40.0,
-                  ),
-                  SizedBox(
-                      height: 50,
-                      width: double.infinity,
-                      child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                              backgroundColor: Color(0xFFF15900)),
-                          onPressed: _submitForm,
-                          child:
-                              Text("Login", style: TextStyle(fontSize: 20)))),
-                  SizedBox(
-                    height: 30.0,
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => SignUp()),
-                      );
-                    },
-                    child: Text(
-                      "Create new account",
-                      style: TextStyle(color: Color(0xFFF15900), fontSize: 20),
+                    SizedBox(
+                      height: 40.0,
                     ),
-                  )
-                ],
-              )),
+                    SizedBox(
+                        height: 50,
+                        width: double.infinity,
+                        child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                                backgroundColor: Color(0xFFF15900)),
+                            onPressed: _submitForm,
+                            child: isLoader
+                                ? Center(child: CircularProgressIndicator())
+                                : Text("Login",
+                                    style: TextStyle(fontSize: 20)))),
+                    SizedBox(
+                      height: 30.0,
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => SignUp()),
+                        );
+                      },
+                      child: Text(
+                        "Create new account",
+                        style:
+                            TextStyle(color: Color(0xFFF15900), fontSize: 20),
+                      ),
+                    )
+                  ],
+                )),
+          ),
         ));
   }
 
