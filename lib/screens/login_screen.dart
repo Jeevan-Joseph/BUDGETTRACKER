@@ -1,49 +1,46 @@
-import 'package:budgettracker/auth1/validator.dart';
-import 'package:budgettracker/authservice.dart';
+import 'package:budgettracker/screens/dashboard.dart';
+import 'package:budgettracker/screens/sign_up.dart';
+import 'package:budgettracker/services/auth_service.dart';
+import 'package:budgettracker/utils/appvalidator.dart';
 import 'package:flutter/material.dart';
-
-import 'login.dart';
+import 'package:flutter/widgets.dart';
 // ignore_for_file: prefer_const_constructors
 
-class SignUp extends StatefulWidget {
-  SignUp({super.key});
+class LoginView extends StatefulWidget {
+  LoginView({super.key});
 
   @override
-  State<SignUp> createState() => _SignUpState();
+  State<LoginView> createState() => _LoginViewState();
 }
 
-class _SignUpState extends State<SignUp> {
+class _LoginViewState extends State<LoginView> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-
-  final _userNameController = TextEditingController();
   final _emailController = TextEditingController();
-  final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
-  var appValidator = AppValidator();
+  var isLoader = false;
   var authService = AuthService();
 
-  var isLoader = false;
-
   Future<void> _submitForm() async {
-    setState(() {
-      isLoader = true;
-    });
     if (_formKey.currentState!.validate()) {
+      setState(() {
+        isLoader = true;
+      });
+
       var data = {
-        "userName": _userNameController.text,
         "email": _emailController.text,
-        "phone": _phoneController.text,
         "password": _passwordController.text,
-        'remainingAmount': 0,
-        'totalCredit': 0,
-        'totalDebit': 0,
       };
-      await authService.createUser(data, context);
+
+      await authService.login(data, context);
+      Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: ((context) => Dashboard())));
       setState(() {
         isLoader = false;
       });
     }
   }
+
+  var appValidator = AppValidator();
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +59,7 @@ class _SignUpState extends State<SignUp> {
                     SizedBox(
                       width: 250,
                       child: Text(
-                        "Create new Account",
+                        "Login Accofunt",
                         textAlign: TextAlign.center,
                         style: TextStyle(
                             color: Colors.white,
@@ -70,18 +67,6 @@ class _SignUpState extends State<SignUp> {
                             fontWeight: FontWeight.bold),
                       ),
                     ),
-                    SizedBox(
-                      height: 50.0,
-                    ),
-                    TextFormField(
-                        controller: _userNameController,
-                        style: TextStyle(
-                          color: Colors.white,
-                        ),
-                        autovalidateMode: AutovalidateMode.onUserInteraction,
-                        decoration:
-                            _buildInputDecoration("Username", Icons.person),
-                        validator: appValidator.validateUsername),
                     SizedBox(
                       height: 16.0,
                     ),
@@ -94,20 +79,6 @@ class _SignUpState extends State<SignUp> {
                         autovalidateMode: AutovalidateMode.onUserInteraction,
                         decoration: _buildInputDecoration("Email", Icons.email),
                         validator: appValidator.validateEmail),
-                    SizedBox(
-                      height: 16.0,
-                    ),
-                    TextFormField(
-                      controller: _phoneController,
-                      style: TextStyle(
-                        color: Colors.white,
-                      ),
-                      keyboardType: TextInputType.phone,
-                      autovalidateMode: AutovalidateMode.onUserInteraction,
-                      decoration:
-                          _buildInputDecoration("Phone number", Icons.call),
-                      validator: appValidator.validatePhoneNumber,
-                    ),
                     SizedBox(
                       height: 16.0,
                     ),
@@ -130,10 +101,12 @@ class _SignUpState extends State<SignUp> {
                         child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
                                 backgroundColor: Color(0xFFF15900)),
-                            onPressed: _submitForm,
+                            onPressed: () {
+                              isLoader ? print("Loading") : _submitForm();
+                            },
                             child: isLoader
                                 ? Center(child: CircularProgressIndicator())
-                                : Text("Create",
+                                : Text("Login",
                                     style: TextStyle(fontSize: 20)))),
                     SizedBox(
                       height: 30.0,
@@ -142,11 +115,11 @@ class _SignUpState extends State<SignUp> {
                       onPressed: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => LoginView()),
+                          MaterialPageRoute(builder: (context) => SignUpView()),
                         );
                       },
                       child: Text(
-                        "Login",
+                        "Create new account",
                         style:
                             TextStyle(color: Color(0xFFF15900), fontSize: 20),
                       ),

@@ -1,24 +1,30 @@
-import 'package:budgettracker/auth1/signu_up.dart';
-import 'package:budgettracker/auth1/validator.dart';
-import 'package:budgettracker/authservice.dart';
+import 'package:budgettracker/screens/dashboard.dart';
+import 'package:budgettracker/services/auth_service.dart';
+import 'package:budgettracker/utils/appvalidator.dart';
 import 'package:flutter/material.dart';
 
-// ignore_for_file: prefer_const_constructors
+import 'login_screen.dart';
 
-class LoginView extends StatefulWidget {
-  LoginView({super.key});
+// ignore_for_file: prefer_const_constructors
+class SignUpView extends StatefulWidget {
+  SignUpView({super.key});
 
   @override
-  State<LoginView> createState() => _LoginViewState();
+  State<SignUpView> createState() => _SignUpViewState();
 }
 
-class _LoginViewState extends State<LoginView> {
+class _SignUpViewState extends State<SignUpView> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  var appValidator = AppValidator();
-  var authService = AuthService();
+
+  final _userNameController = TextEditingController();
 
   final _emailController = TextEditingController();
+
+  final _phoneController = TextEditingController();
+
   final _passwordController = TextEditingController();
+
+  var authService = AuthService();
   var isLoader = false;
 
   Future<void> _submitForm() async {
@@ -26,18 +32,29 @@ class _LoginViewState extends State<LoginView> {
       setState(() {
         isLoader = true;
       });
-      if (_formKey.currentState!.validate()) {
-        var data = {
-          "email": _emailController.text,
-          "password": _passwordController.text,
-        };
-        await authService.loginUser(data, context);
-        setState(() {
-          isLoader = false;
-        });
-      }
+
+      var data = {
+        "username": _userNameController.text,
+        "email": _emailController.text,
+        "password": _passwordController.text,
+        "phone": _passwordController.text
+      };
+
+      await authService.createUser(data, context);
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => Dashboard()),
+      );
+      setState(() {
+        isLoader = false;
+      });
+      // ScaffoldMessenger.of(_formKey.currentContext!).showSnackBar(
+      //   const SnackBar(content: Text('Form submitted successfully')),
+      // );
     }
   }
+
+  var appValidator = AppValidator();
 
   @override
   Widget build(BuildContext context) {
@@ -54,8 +71,9 @@ class _LoginViewState extends State<LoginView> {
                       height: 80.0,
                     ),
                     SizedBox(
+                      width: 250,
                       child: Text(
-                        "Welcome Back!",
+                        "Create new Account",
                         textAlign: TextAlign.center,
                         style: TextStyle(
                             color: Colors.white,
@@ -64,17 +82,19 @@ class _LoginViewState extends State<LoginView> {
                       ),
                     ),
                     SizedBox(
-                      height: 10.0,
-                    ),
-                    Text(
-                      "Login to continue",
-                      style: TextStyle(
-                        fontSize: 18,
-                        color: Colors.white,
-                      ),
-                    ),
-                    SizedBox(
                       height: 50.0,
+                    ),
+                    TextFormField(
+                        controller: _userNameController,
+                        style: TextStyle(
+                          color: Colors.white,
+                        ),
+                        autovalidateMode: AutovalidateMode.onUserInteraction,
+                        decoration:
+                            _buildInputDecoration("Username", Icons.person),
+                        validator: appValidator.validateUsername),
+                    SizedBox(
+                      height: 16.0,
                     ),
                     TextFormField(
                         controller: _emailController,
@@ -87,6 +107,17 @@ class _LoginViewState extends State<LoginView> {
                         validator: appValidator.validateEmail),
                     SizedBox(
                       height: 16.0,
+                    ),
+                    TextFormField(
+                      controller: _phoneController,
+                      style: TextStyle(
+                        color: Colors.white,
+                      ),
+                      keyboardType: TextInputType.phone,
+                      autovalidateMode: AutovalidateMode.onUserInteraction,
+                      decoration:
+                          _buildInputDecoration("Phone number", Icons.call),
+                      validator: appValidator.validatePhoneNumber,
                     ),
                     SizedBox(
                       height: 16.0,
@@ -110,10 +141,12 @@ class _LoginViewState extends State<LoginView> {
                         child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
                                 backgroundColor: Color(0xFFF15900)),
-                            onPressed: _submitForm,
+                            onPressed: () {
+                              isLoader ? print("Loading") : _submitForm();
+                            },
                             child: isLoader
                                 ? Center(child: CircularProgressIndicator())
-                                : Text("Login",
+                                : Text("Create",
                                     style: TextStyle(fontSize: 20)))),
                     SizedBox(
                       height: 30.0,
@@ -122,11 +155,11 @@ class _LoginViewState extends State<LoginView> {
                       onPressed: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => SignUp()),
+                          MaterialPageRoute(builder: (context) => LoginView()),
                         );
                       },
                       child: Text(
-                        "Create new account",
+                        "Login",
                         style:
                             TextStyle(color: Color(0xFFF15900), fontSize: 20),
                       ),
