@@ -32,8 +32,7 @@ class _LoginViewState extends State<LoginView> {
       };
 
       await authService.login(data, context);
-      Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: ((context) => Dashboard())));
+
       setState(() {
         isLoader = false;
       });
@@ -59,7 +58,7 @@ class _LoginViewState extends State<LoginView> {
                     SizedBox(
                       width: 250,
                       child: Text(
-                        "Login Accofunt",
+                        "Login Account",
                         textAlign: TextAlign.center,
                         style: TextStyle(
                             color: Colors.white,

@@ -1,4 +1,7 @@
+import 'package:budgettracker/screens/home_screen.dart';
 import 'package:budgettracker/screens/login_screen.dart';
+import 'package:budgettracker/screens/transaction_screen.dart';
+import 'package:budgettracker/widgets/navbar.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -11,35 +14,21 @@ class Dashboard extends StatefulWidget {
 
 class _DashboardState extends State<Dashboard> {
   var isLogoutLoading = false;
-  logOut() async {
-    setState(() {
-      isLogoutLoading = true;
-    });
-    await FirebaseAuth.instance.signOut();
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => LoginView()),
-    );
-    setState(() {
-      isLogoutLoading = false;
-    });
-  }
+  int currentIndex = 0;
+  var pageViewList = [HomeScreen(), TransactionScreen()];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        actions: [
-          IconButton(
-              onPressed: () {
-                logOut();
-              },
-              icon: isLogoutLoading
-                  ? CircularProgressIndicator()
-                  : Icon(Icons.exit_to_app))
-        ],
+      bottomNavigationBar: NavBar(
+        selectedIndex: currentIndex,
+        onDestinationSelected: (int value) {
+          setState(() {
+            currentIndex = value;
+          });
+        },
       ),
-      body: Text("dggdd"),
+      body: pageViewList[currentIndex],
     );
   }
 }

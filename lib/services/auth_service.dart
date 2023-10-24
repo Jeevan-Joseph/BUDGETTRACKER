@@ -1,15 +1,19 @@
 import 'package:budgettracker/screens/dashboard.dart';
+import 'package:budgettracker/services/db.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class AuthService {
+  var db = Db();
   createUser(data, context) async {
     try {
       await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: data['email'],
         password: data['password'],
       );
-   
+      await db.addUser(data, context);
+      Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: ((context) => Dashboard())));
     } catch (e) {
       showDialog(
           context: context,
@@ -28,6 +32,8 @@ class AuthService {
         email: data['email'],
         password: data['password'],
       );
+      Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: ((context) => Dashboard())));
     } catch (e) {
       showDialog(
           context: context,

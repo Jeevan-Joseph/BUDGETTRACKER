@@ -37,14 +37,14 @@ class _SignUpViewState extends State<SignUpView> {
         "username": _userNameController.text,
         "email": _emailController.text,
         "password": _passwordController.text,
-        "phone": _passwordController.text
+        "phone": _passwordController.text,
+        'remainingAmount': 0,
+        'totalCredit': 0,
+        'totalDebit': 0
       };
 
       await authService.createUser(data, context);
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => Dashboard()),
-      );
+   
       setState(() {
         isLoader = false;
       });
