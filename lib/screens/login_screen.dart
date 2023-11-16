@@ -86,7 +86,9 @@ class _LoginViewState extends State<LoginView> {
                       style: TextStyle(
                         color: Colors.white,
                       ),
-                      keyboardType: TextInputType.phone,
+                      // keyboardType: TextInputType.phone,
+                      keyboardType: TextInputType.visiblePassword,
+
                       autovalidateMode: AutovalidateMode.onUserInteraction,
                       decoration: _buildInputDecoration("Password", Icons.lock),
                       validator: appValidator.validatePassword,
@@ -106,7 +108,8 @@ class _LoginViewState extends State<LoginView> {
                             child: isLoader
                                 ? Center(child: CircularProgressIndicator())
                                 : Text("Login",
-                                    style: TextStyle(fontSize: 20)))),
+                                    style: TextStyle(
+                                        fontSize: 20, color: Colors.white)))),
                     SizedBox(
                       height: 30.0,
                     ),

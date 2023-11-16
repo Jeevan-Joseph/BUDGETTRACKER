@@ -44,7 +44,7 @@ class _SignUpViewState extends State<SignUpView> {
       };
 
       await authService.createUser(data, context);
-   
+
       setState(() {
         isLoader = false;
       });
@@ -113,7 +113,7 @@ class _SignUpViewState extends State<SignUpView> {
                       style: TextStyle(
                         color: Colors.white,
                       ),
-                      keyboardType: TextInputType.phone,
+                      keyboardType: TextInputType.visiblePassword,
                       autovalidateMode: AutovalidateMode.onUserInteraction,
                       decoration:
                           _buildInputDecoration("Phone number", Icons.call),
@@ -147,7 +147,8 @@ class _SignUpViewState extends State<SignUpView> {
                             child: isLoader
                                 ? Center(child: CircularProgressIndicator())
                                 : Text("Create",
-                                    style: TextStyle(fontSize: 20)))),
+                                    style: TextStyle(
+                                        fontSize: 20, color: Colors.white)))),
                     SizedBox(
                       height: 30.0,
                     ),
