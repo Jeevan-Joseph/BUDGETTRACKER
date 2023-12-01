@@ -186,4 +186,6 @@ class _SignUpViewState extends State<SignUpView> {
         ),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10.0)));
   }
+
+
 }

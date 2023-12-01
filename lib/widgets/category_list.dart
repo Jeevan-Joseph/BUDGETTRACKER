@@ -12,7 +12,7 @@ class CategoryList extends StatefulWidget {
 }
 
 class _CategoryListState extends State<CategoryList> {
-  String currentCategory = "";
+  String currentCategory = "All";
   List<Map<String, dynamic>> categorylist = [];
 
   final scrollController = ScrollController();

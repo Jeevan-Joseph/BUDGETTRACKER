@@ -145,4 +145,6 @@ class _LoginViewState extends State<LoginView> {
         ),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10.0)));
   }
+
+
 }
