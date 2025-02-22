@@ -1,8 +1,8 @@
-import 'package:budgettracker/screens/dashboard.dart';
-import 'package:budgettracker/services/auth_service.dart';
-import 'package:budgettracker/utils/appvalidator.dart';
+
 import 'package:flutter/material.dart';
 
+import '../services/auth_service.dart';
+import '../utils/appvalidator.dart';
 import 'login_screen.dart';
 
 // ignore_for_file: prefer_const_constructors

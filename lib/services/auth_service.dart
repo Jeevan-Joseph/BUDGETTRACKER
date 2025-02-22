@@ -1,7 +1,9 @@
-import 'package:budgettracker/screens/dashboard.dart';
-import 'package:budgettracker/services/db.dart';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+
+import '../screens/dashboard.dart';
+import 'db.dart' show Db;
 
 class AuthService {
   var db = Db();

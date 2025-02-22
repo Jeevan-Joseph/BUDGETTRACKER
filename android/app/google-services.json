@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "801601331609",
-    "project_id": "btack-c2def",
-    "storage_bucket": "btack-c2def.appspot.com"
+    "project_number": "899747130441",
+    "project_id": "budget-tracker-147f3",
+    "storage_bucket": "budget-tracker-147f3.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:801601331609:android:7e6d618f3af4636f6e3308",
+        "mobilesdk_app_id": "1:899747130441:android:419c20c29dac20f02e2398",
         "android_client_info": {
-          "package_name": "com.example.budgettracker"
+          "package_name": "com.example.budgettraker"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDti6385meHCmrQqZ9k21lUmwUDRwjAeHE"
+          "current_key": "AIzaSyDzVS1thgP_pqC88HXGgOEnN_lb3Rlr3dE"
         }
       ],
       "services": {

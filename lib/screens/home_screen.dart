@@ -1,9 +1,11 @@
-import 'package:budgettracker/screens/login_screen.dart';
-import 'package:budgettracker/widgets/add_transacetion_form.dart';
-import 'package:budgettracker/widgets/hero_card.dart';
-import 'package:budgettracker/widgets/transactions_cards.dart';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+
+import '../widgets/add_transacetion_form.dart' show AddTransactionForm;
+import '../widgets/hero_card.dart';
+import '../widgets/transactions_cards.dart';
+import 'login_screen.dart';
 // ignore_for_file: prefer_const_constructors
 
 // ignore_for_file: prefer_const_literals_to_create_immutables

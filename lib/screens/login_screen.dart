@@ -1,9 +1,10 @@
-import 'package:budgettracker/screens/dashboard.dart';
-import 'package:budgettracker/screens/sign_up.dart';
-import 'package:budgettracker/services/auth_service.dart';
-import 'package:budgettracker/utils/appvalidator.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+
+import '../services/auth_service.dart';
+import '../utils/appvalidator.dart';
+import 'sign_up.dart';
 // ignore_for_file: prefer_const_constructors
 
 class LoginView extends StatefulWidget {

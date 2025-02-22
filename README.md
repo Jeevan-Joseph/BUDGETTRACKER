@@ -1,4 +1,4 @@
-# budgettracker
+# budgettraker
 
 A new Flutter project.
 
