@@ -1,5 +1,5 @@
-
-
+import 'package:budgettraker/screens/sign_up.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
@@ -10,9 +10,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   print("fff");
 
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   print("ffdddf");
   runApp(const MyApp());
 }
@@ -27,15 +25,17 @@ class MyApp extends StatelessWidget {
       title: 'Budget Tacker',
       builder: (context, child) {
         return MediaQuery(
-            data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
-            child: child!);
+          data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
+          child: child!,
+        );
       },
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue.shade900),
         useMaterial3: true,
       ),
       debugShowCheckedModeBanner: false,
-      home: AuthGate(),
+      home:
+          FirebaseAuth.instance.currentUser == null ? SignUpView() : AuthGate(),
     );
   }
 }

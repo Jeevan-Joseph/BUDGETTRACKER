@@ -1,25 +1,32 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+
 import 'package:flutter/material.dart';
+
+import '../screens/dashboard.dart';
 
 class Db {
   CollectionReference users = FirebaseFirestore.instance.collection('users');
 
-  Future<void> addUser(data, context) async {
-    final userId = FirebaseAuth.instance.currentUser!.uid;
+  addUser(data, userId, context) async {
+    // final userId = FirebaseAuth.instance.currentUser!.uid;
     await users
         .doc(userId)
         .set(data)
-        .then((value) => print("User Added"))
+        .then((value) {
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: ((context) => Dashboard())),
+          );
+        })
         .catchError((error) {
-      showDialog(
-          context: context,
-          builder: (context) {
-            return AlertDialog(
-              title: Text("Sign up Failed"),
-              content: Text(error.toString()),
-            );
-          });
-    });
+          showDialog(
+            context: context,
+            builder: (context) {
+              return AlertDialog(
+                title: Text("Sign up Failed"),
+                content: Text(error.toString()),
+              );
+            },
+          );
+        });
   }
 }
