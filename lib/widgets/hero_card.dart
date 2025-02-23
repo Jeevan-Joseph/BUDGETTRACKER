@@ -2,10 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 class HeroCard extends StatelessWidget {
-  HeroCard({
-    super.key,
-    required this.userId,
-  });
+  HeroCard({super.key, required this.userId});
   final String userId;
 
   @override
@@ -14,8 +11,10 @@ class HeroCard extends StatelessWidget {
         FirebaseFirestore.instance.collection('users').doc(userId).snapshots();
     return StreamBuilder<DocumentSnapshot>(
       stream: _usersStream,
-      builder:
-          (BuildContext context, AsyncSnapshot<DocumentSnapshot> snapshot) {
+      builder: (
+        BuildContext context,
+        AsyncSnapshot<DocumentSnapshot> snapshot,
+      ) {
         if (snapshot.hasError) {
           return Text('Something went wrong');
         }
@@ -28,19 +27,14 @@ class HeroCard extends StatelessWidget {
         }
         var data = snapshot.data!.data() as Map<String, dynamic>;
 
-        return Cards(
-          data: data,
-        );
+        return Cards(data: data);
       },
     );
   }
 }
 
 class Cards extends StatelessWidget {
-  const Cards({
-    super.key,
-    required this.data,
-  });
+  const Cards({super.key, required this.data});
   final Map data;
   @override
   Widget build(BuildContext context) {
@@ -57,18 +51,20 @@ class Cards extends StatelessWidget {
                 Text(
                   "Total Balance",
                   style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.white,
-                      height: 1.2,
-                      fontWeight: FontWeight.w600),
+                    fontSize: 18,
+                    color: Colors.white,
+                    height: 1.2,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 Text(
-                  "₹ ${data['remainingAmount']}",
+                  "Rs. ${data['remainingAmount']}",
                   style: TextStyle(
-                      fontSize: 44,
-                      color: Colors.white,
-                      height: 1.2,
-                      fontWeight: FontWeight.w600),
+                    fontSize: 44,
+                    color: Colors.white,
+                    height: 1.2,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ],
             ),
@@ -77,25 +73,27 @@ class Cards extends StatelessWidget {
             padding: EdgeInsets.only(top: 30, bottom: 10, left: 10, right: 10),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(30), topRight: Radius.circular(30)),
+                topLeft: Radius.circular(30),
+                topRight: Radius.circular(30),
+              ),
               color: Colors.white,
             ),
-            child: Row(children: [
-              CardOne(
-                color: Colors.green,
-                heading: 'Credit',
-                amount: "${data['totalCredit']}",
-              ),
-              SizedBox(
-                width: 10,
-              ),
-              CardOne(
-                color: Colors.red,
-                heading: 'Debit',
-                amount: "${data['totalDebit']}",
-              ),
-            ]),
-          )
+            child: Row(
+              children: [
+                CardOne(
+                  color: Colors.green,
+                  heading: 'Credit',
+                  amount: "${data['totalCredit']}",
+                ),
+                SizedBox(width: 10),
+                CardOne(
+                  color: Colors.red,
+                  heading: 'Debit',
+                  amount: "${data['totalDebit']}",
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -118,8 +116,9 @@ class CardOne extends StatelessWidget {
     return Expanded(
       child: Container(
         decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(10)),
+          color: color.withOpacity(0.1),
+          borderRadius: BorderRadius.circular(10),
+        ),
         child: Padding(
           padding: const EdgeInsets.all(10),
           child: Row(
@@ -127,17 +126,15 @@ class CardOne extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Text(heading, style: TextStyle(color: color, fontSize: 14)),
                   Text(
-                    heading,
-                    style: TextStyle(color: color, fontSize: 14),
-                  ),
-                  Text(
-                    "₹ ${amount}",
+                    "Rs. ${amount}",
                     style: TextStyle(
-                        color: color,
-                        fontSize: 30,
-                        fontWeight: FontWeight.w600),
-                  )
+                      color: color,
+                      fontSize: 30,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ],
               ),
               Spacer(),
@@ -149,7 +146,7 @@ class CardOne extends StatelessWidget {
                       : Icons.arrow_downward_outlined,
                   color: color,
                 ),
-              )
+              ),
             ],
           ),
         ),
