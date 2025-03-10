@@ -23,20 +23,11 @@ class DefaultFirebaseOptions {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for ios - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return ios;
       case TargetPlatform.macOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for macos - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return macos;
       case TargetPlatform.windows:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return windows;
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -50,20 +41,48 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyDPw-rfFMUuYCS65FH-z66lBQxwHusrYsQ',
-    appId: '1:899747130441:web:8df9da7a1613e02d2e2398',
-    messagingSenderId: '899747130441',
-    projectId: 'budget-tracker-147f3',
-    authDomain: 'budget-tracker-147f3.firebaseapp.com',
-    storageBucket: 'budget-tracker-147f3.firebasestorage.app',
-    measurementId: 'G-Q058Q9BENJ',
+    apiKey: 'AIzaSyDopMZD5WiKQBOk93Lq5D7VCQBKqZeJEIk',
+    appId: '1:556257373530:web:43dd316d54fa23c3711763',
+    messagingSenderId: '556257373530',
+    projectId: 'budget-tracker-app-b8a07',
+    authDomain: 'budget-tracker-app-b8a07.firebaseapp.com',
+    storageBucket: 'budget-tracker-app-b8a07.firebasestorage.app',
+    measurementId: 'G-LRCMQPHHPD',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDzVS1thgP_pqC88HXGgOEnN_lb3Rlr3dE',
-    appId: '1:899747130441:android:419c20c29dac20f02e2398',
-    messagingSenderId: '899747130441',
-    projectId: 'budget-tracker-147f3',
-    storageBucket: 'budget-tracker-147f3.firebasestorage.app',
+    apiKey: 'AIzaSyBLCqxr2Q_QMumNT37UR5Iov_aTrpRuuuc',
+    appId: '1:556257373530:android:01648ec0bafbc435711763',
+    messagingSenderId: '556257373530',
+    projectId: 'budget-tracker-app-b8a07',
+    storageBucket: 'budget-tracker-app-b8a07.firebasestorage.app',
+  );
+
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'AIzaSyBrsihlVSLU87796TbEVfk4So8FB5h4aek',
+    appId: '1:556257373530:ios:a582739c627fc83d711763',
+    messagingSenderId: '556257373530',
+    projectId: 'budget-tracker-app-b8a07',
+    storageBucket: 'budget-tracker-app-b8a07.firebasestorage.app',
+    iosBundleId: 'com.example.budgettraker',
+  );
+
+  static const FirebaseOptions macos = FirebaseOptions(
+    apiKey: 'AIzaSyBrsihlVSLU87796TbEVfk4So8FB5h4aek',
+    appId: '1:556257373530:ios:a582739c627fc83d711763',
+    messagingSenderId: '556257373530',
+    projectId: 'budget-tracker-app-b8a07',
+    storageBucket: 'budget-tracker-app-b8a07.firebasestorage.app',
+    iosBundleId: 'com.example.budgettraker',
+  );
+
+  static const FirebaseOptions windows = FirebaseOptions(
+    apiKey: 'AIzaSyDopMZD5WiKQBOk93Lq5D7VCQBKqZeJEIk',
+    appId: '1:556257373530:web:775599b603d61382711763',
+    messagingSenderId: '556257373530',
+    projectId: 'budget-tracker-app-b8a07',
+    authDomain: 'budget-tracker-app-b8a07.firebaseapp.com',
+    storageBucket: 'budget-tracker-app-b8a07.firebasestorage.app',
+    measurementId: 'G-G6MLDMCHSQ',
   );
 }

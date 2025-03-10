@@ -58,7 +58,7 @@ class TransactionCard extends StatelessWidget {
             children: [
               Expanded(child: Text('${data['title']}')),
               Text(
-                "${data['type'] == 'credit' ? '+' : '-'} Rs.${data['amount']}",
+                "${data['type'] == 'credit' ? '+' : '-'} ₹${data['amount']}",
                 style: TextStyle(
                   color: data['type'] == 'credit' ? Colors.green : Colors.red,
                 ),
@@ -77,7 +77,7 @@ class TransactionCard extends StatelessWidget {
                   ),
                   Spacer(),
                   Text(
-                    "Rs.${data['remainingAmount']}",
+                    "₹${data['remainingAmount']}",
                     style: TextStyle(color: Colors.grey, fontSize: 13),
                   ),
                 ],

@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "899747130441",
-    "project_id": "budget-tracker-147f3",
-    "storage_bucket": "budget-tracker-147f3.firebasestorage.app"
+    "project_number": "556257373530",
+    "project_id": "budget-tracker-app-b8a07",
+    "storage_bucket": "budget-tracker-app-b8a07.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:899747130441:android:419c20c29dac20f02e2398",
+        "mobilesdk_app_id": "1:556257373530:android:01648ec0bafbc435711763",
         "android_client_info": {
           "package_name": "com.example.budgettraker"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDzVS1thgP_pqC88HXGgOEnN_lb3Rlr3dE"
+          "current_key": "AIzaSyBLCqxr2Q_QMumNT37UR5Iov_aTrpRuuuc"
         }
       ],
       "services": {

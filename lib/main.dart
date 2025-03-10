@@ -1,9 +1,10 @@
+import 'package:budgettraker/firebase_options.dart';
 import 'package:budgettraker/screens/sign_up.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
-import 'firebase_options.dart';
+// import 'firebase_options.dart';
 import 'widgets/auth_gate.dart';
 
 Future<void> main() async {

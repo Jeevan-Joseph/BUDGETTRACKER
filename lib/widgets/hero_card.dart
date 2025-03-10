@@ -58,7 +58,7 @@ class Cards extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  "Rs. ${data['remainingAmount']}",
+                  "₹. ${data['remainingAmount']}",
                   style: TextStyle(
                     fontSize: 44,
                     color: Colors.white,
@@ -128,7 +128,7 @@ class CardOne extends StatelessWidget {
                 children: [
                   Text(heading, style: TextStyle(color: color, fontSize: 14)),
                   Text(
-                    "Rs. ${amount}",
+                    "₹ ${amount}",
                     style: TextStyle(
                       color: color,
                       fontSize: 30,
