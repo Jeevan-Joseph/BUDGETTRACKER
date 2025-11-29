@@ -60,7 +60,8 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: Colors.blue.shade900,
         title: Text(
           "Hello,",
-          style: TextStyle(color: Colors.white),
+          style: TextStyle(color: Colors.white,
+          fontWeight: FontWeight.bold),
         ),
         actions: [
           IconButton(

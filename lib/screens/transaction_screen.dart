@@ -30,7 +30,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Expansive"),
+        title: Text("All Expenses"),
       ),
       body: Column(
         children: [
@@ -43,15 +43,15 @@ class _TransactionScreenState extends State<TransactionScreen> {
               }
             },
           ),
-          CategoryList(
-            onChanged: (String? value) {
-              if (value != null) {
-                setState(() {
-                  category = value;
-                });
-              }
-            },
-          ),
+          // CategoryList(
+          //   onChanged: (String? value) {
+          //     if (value != null) {
+          //       setState(() {
+          //         category = value;
+          //       });
+          //     }
+          //   },
+          // ),
           TypeTabBar(
             category: category,
             monthYear: monthYear,

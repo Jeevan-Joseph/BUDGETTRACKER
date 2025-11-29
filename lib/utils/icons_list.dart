@@ -10,7 +10,7 @@ class AppIcons {
     },
     {
       "name": "Grocery",
-      "icon": FontAwesomeIcons.shoppingCart,
+      "icon": FontAwesomeIcons.cartShopping,
     },
     {
       "name": "Milk",
@@ -30,7 +30,7 @@ class AppIcons {
     },
     {
       "name": "Rent",
-      "icon": FontAwesomeIcons.home,
+      "icon": FontAwesomeIcons.house,
     },
     {
       "name": "Phone Bill",
@@ -46,7 +46,7 @@ class AppIcons {
     },
     {
       "name": "Healthcare",
-      "icon": FontAwesomeIcons.medkit,
+      "icon": FontAwesomeIcons.suitcaseMedical,
     },
     {
       "name": "Transportation",
@@ -54,11 +54,11 @@ class AppIcons {
     },
     {
       "name": "Clothing",
-      "icon": FontAwesomeIcons.tshirt,
+      "icon": FontAwesomeIcons.shirt,
     },
     {
       "name": "Insurance",
-      "icon": FontAwesomeIcons.shieldAlt,
+      "icon": FontAwesomeIcons.shieldHalved,
     },
     {
       "name": "Education",
@@ -73,7 +73,7 @@ class AppIcons {
   IconData getExpenseCategoryIcons(String categoryName) {
     final category = homeExpensesCategories.firstWhere(
         (category) => category['name'] == categoryName,
-        orElse: () => {"icon": FontAwesomeIcons.shoppingCart});
+        orElse: () => {"icon": FontAwesomeIcons.cartShopping});
     return category['icon'];
   }
 }
